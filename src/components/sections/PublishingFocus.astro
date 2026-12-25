@@ -1,0 +1,15 @@
+---
+import { publishing } from '@/config/company';
+---
+
+<ol class="steps-list">
+  {publishing.map(({ title, description }, index) => (
+    <li>
+      <span class="step-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+      <div>
+        <h3>{title}</h3>
+        <p>{description}</p>
+      </div>
+    </li>
+  ))}
+</ol>

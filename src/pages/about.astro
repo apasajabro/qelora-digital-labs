@@ -1,0 +1,29 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageIntro from '@/components/sections/PageIntro.astro';
+import ContactBand from '@/components/sections/ContactBand.astro';
+import { company } from '@/config/company';
+---
+
+<BaseLayout title="Company" description={company.description}>
+  <PageIntro
+    label="Company"
+    title={company.legalName}
+    description="An Indonesian technology company based in Bandung, West Java, and focused on video game software publishing."
+  />
+
+  <section class="container section company-grid" aria-labelledby="company-title">
+    <div>
+      <h2 id="company-title">Based in Bandung.</h2>
+      <p>Qelora publishes video game software. Our focus is preparing each release carefully and coordinating the publishing work that brings a game to market.</p>
+      <a class="text-link" href="/publishing/">Explore publishing <span aria-hidden="true">↗</span></a>
+    </div>
+    <dl class="profile-data">
+      <div><dt>Legal name</dt><dd>{company.legalName}</dd></div>
+      <div><dt>Registered office</dt><dd>{company.district}<br />{company.region}</dd></div>
+      <div><dt>Business activity</dt><dd>Other video game software publishing</dd></div>
+    </dl>
+  </section>
+
+  <ContactBand />
+</BaseLayout>

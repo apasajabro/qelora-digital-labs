@@ -1,0 +1,41 @@
+---
+import Brand from './Brand.astro';
+import { navigation } from '@/config/company';
+
+const pathname = Astro.url.pathname.replace(/\/?$/, '/');
+const active = (href: string) => pathname === href || (href === '/privacy-center/' && pathname.startsWith(href));
+---
+
+<header class="topbar">
+  <div class="container header-row">
+    <Brand />
+    <nav class="desktop-nav" aria-label="Main navigation">
+      {navigation.map(({ label, href }) => <a href={href} aria-current={active(href) ? 'page' : undefined}>{label}</a>)}
+    </nav>
+    <a class="button button-small desktop-contact" href="/contact/" aria-current={pathname === '/contact/' ? 'page' : undefined}>
+      Get in touch <span aria-hidden="true">↗</span>
+    </a>
+    <details class="mobile-nav">
+      <summary><span>Menu</span><span class="menu-mark" aria-hidden="true"></span></summary>
+      <nav aria-label="Main navigation">
+        <a href="/" aria-current={pathname === '/' ? 'page' : undefined}>Home <span aria-hidden="true">↗</span></a>
+        {navigation.map(({ label, href }) => <a href={href} aria-current={active(href) ? 'page' : undefined}>{label} <span aria-hidden="true">↗</span></a>)}
+        <a href="/contact/" aria-current={pathname === '/contact/' ? 'page' : undefined}>Get in touch <span aria-hidden="true">↗</span></a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('.mobile-nav');
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu?.open) {
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    }
+  });
+
+  window.matchMedia('(min-width: 761px)').addEventListener('change', ({ matches }) => {
+    if (matches && menu) menu.open = false;
+  });
+</script>

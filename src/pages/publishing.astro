@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+import launch from '@/assets/qelora-launch.webp';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageIntro from '@/components/sections/PageIntro.astro';
+import PublishingFocus from '@/components/sections/PublishingFocus.astro';
+import ContactBand from '@/components/sections/ContactBand.astro';
+---
+
+<BaseLayout title="Publishing" description="See how Qelora prepares video game releases and coordinates the work that brings games to market.">
+  <PageIntro
+    label="Publishing"
+    title="Bring your game to market."
+    description="Qelora focuses on release preparation and the publishing operations that support a coordinated launch."
+  />
+
+  <section class="container section publishing-grid" aria-labelledby="publishing-work">
+    <div>
+      <h2 id="publishing-work">The work behind a launch</h2>
+      <PublishingFocus />
+    </div>
+    <Image src={launch} class="publishing-art" alt="" widths={[420, 640, 900, 1200]} sizes="(max-width: 900px) 95vw, 45vw" />
+  </section>
+
+  <ContactBand />
+</BaseLayout>

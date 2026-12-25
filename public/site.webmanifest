@@ -1,0 +1,10 @@
+{
+  "name": "PT Qelora Teknologi Digital",
+  "short_name": "Qelora",
+  "lang": "en",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#faf6ee",
+  "theme_color": "#faf6ee",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
